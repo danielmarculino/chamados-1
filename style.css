@@ -1,132 +1,601 @@
-/* Configuração geral */
+/* =====================================
+   SISTEMA DE CHAMADOS TI
+   DESIGN TECNOLÓGICO 2026
+===================================== */
+
+/* CONFIGURAÇÕES GERAIS */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(135deg, #424de6, #000b6ef1);
-    color: #000000;
-    padding: 10px;
+:root {
+    --primary: #00d9ff;
+    --secondary: #6366f1;
+    --background: #060b1b;
+    --text: #eaf2ff;
+    --border: rgba(0, 217, 255, 0.22);
 }
 
-/* Título principal */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(0, 217, 255, 0.16),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(99, 102, 241, 0.22),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #060b1b,
+            #101b3d,
+            #080d20
+        );
+
+    color: var(--text);
+    padding: 30px 15px;
+    min-height: 100vh;
+}
+
+/* EFEITO DE GRADE TECNOLÓGICA */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 217, 255, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 217, 255, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* TÍTULO PRINCIPAL */
+
 h1 {
     text-align: center;
-    color: white;
-    margin-bottom: 30px;
-    font-size: 2.2rem;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 35px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 15px rgba(0, 217, 255, 0.45);
+
+    letter-spacing: 1px;
 }
 
-/* Caixa principal */
+/* FORMULÁRIO PRINCIPAL */
+
 form {
-    background: white;
-    max-width: 800px;
-    margin: auto;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    max-width: 850px;
+    margin: 0 auto;
+
+    padding: 40px;
+
+    background: rgba(15, 23, 42, 0.82);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid var(--border);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45),
+        0 0 35px rgba(0, 217, 255, 0.08);
+
+    transition: box-shadow 0.3s ease;
 }
+
+form:hover {
+    box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(0, 217, 255, 0.14);
+}
+
+/* SUBTÍTULOS */
 
 h2 {
     text-align: center;
-    color: black;
-    margin-bottom: 20px;
+
+    color: #ffffff;
+
+    font-size: 1.5rem;
+
+    margin-bottom: 30px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--border);
 }
 
-/* Labels */
+/* LABELS */
+
 label {
-    font-weight: bold;
-    color: #1f2937;
+    display: inline-block;
+
+    font-weight: 600;
+
+    color: #cbd5e1;
+
+    margin-bottom: 5px;
+
+    font-size: 14px;
 }
 
-/* Campos */
+/* CAMPOS DO FORMULÁRIO */
+
 input[type="text"],
 input[type="email"],
+input[type="tel"],
+input[type="number"],
 select,
 textarea {
     width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    margin-bottom: 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 15px;32
+
+    padding: 14px 16px;
+
+    margin-top: 6px;
+    margin-bottom: 20px;
+
+    background: rgba(2, 6, 23, 0.65);
+
+    color: #ffffff;
+
+    border: 1px solid #334155;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    font-family: inherit;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s,
+        background 0.3s;
 }
 
-/* Textarea */
+/* EFEITO AO CLICAR NOS CAMPOS */
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+
+    background: rgba(15, 23, 42, 0.95);
+
+    box-shadow:
+        0 0 0 3px rgba(0, 217, 255, 0.12),
+        0 0 18px rgba(0, 217, 255, 0.15);
+}
+
+/* TEXTO DOS CAMPOS */
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* LISTAS DE SELEÇÃO */
+
+select {
+    cursor: pointer;
+}
+
+select option {
+    background: #0f172a;
+    color: white;
+}
+
+/* CAMPO DE DESCRIÇÃO */
+
 textarea {
+    min-height: 130px;
     resize: vertical;
 }
 
-/* Radios */
+/* BOTÕES DE PRIORIDADE */
+
 input[type="radio"] {
-    margin-left: 10px;
+    accent-color: var(--primary);
+
+    cursor: pointer;
+
+    margin: 0 6px 0 12px;
 }
 
-/* Botões */
+/* BOTÕES GERAIS */
+
 input[type="submit"],
 input[type="reset"] {
-    padding: 12px 20px;
+    padding: 14px 28px;
+
     border: none;
-    border-radius: 8px;
-    cursor: pointer;
+
+    border-radius: 10px;
+
     font-size: 15px;
-    transition: 0.3s;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s,
+        background 0.25s;
 }
+
+/* BOTÃO ENVIAR */
 
 input[type="submit"] {
-    background-color: #2563eb;
-    color: white;
-}
-   
-input[type="submit"]:hover {
-    background-color: #1d4ed8;
+    background: linear-gradient(
+        135deg,
+        #00d9ff,
+        #2563eb
+    );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 20px rgba(0, 217, 255, 0.25);
 }
 
+input[type="submit"]:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 30px rgba(0, 217, 255, 0.45);
+}
+
+/* BOTÃO LIMPAR */
+
 input[type="reset"] {
-    background-color: #dc2626;
-    color: white;
+    background: rgba(239, 68, 68, 0.13);
+
+    color: #fca5a5;
+
+    border: 1px solid rgba(239, 68, 68, 0.4);
+
     margin-left: 10px;
 }
 
 input[type="reset"]:hover {
-    background-color: #b91c1c;
+    background: #dc2626;
+
+    color: white;
+
+    transform: translateY(-3px);
 }
 
-/* Tabela */
+/* TABELA DE CHAMADOS */
+
 table {
     width: 90%;
-    margin: 30px auto;
+
+    max-width: 1200px;
+
+    margin: 40px auto;
+
     border-collapse: collapse;
-    background: white;
+
+    background: rgba(15, 23, 42, 0.92);
+
     border-radius: 15px;
+
     overflow: hidden;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35);
 }
 
+/* CABEÇALHO DA TABELA */
+
 th {
-    background: #1e3a8a;
-    color: white;
-    padding: 15px;
+    background: #172554;
+
+    color: #67e8f9;
+
+    padding: 16px;
+
+    font-size: 14px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
 }
+
+/* CÉLULAS */
 
 td {
     padding: 15px;
+
     text-align: center;
-    border-bottom: 1px solid #e5e7eb;
+
+    color: #e2e8f0;
+
+    border-bottom: 1px solid #25324a;
 }
 
-tr:hover {
-    background-color: #f1f5f9;
+/* EFEITO NAS LINHAS */
+
+tbody tr:hover {
+    background: rgba(0, 217, 255, 0.08);
 }
 
-/* Rodapé */
+/* RODAPÉ */
+
 footer {
     text-align: center;
-    margin-top: 30px;
-    color: white;
-    padding: 15px;
+
+    margin-top: 45px;
+
+    padding: 20px;
+
+    color: #94a3b8;
+
+    font-size: 13px;
+}
+
+/* ACESSIBILIDADE */
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+    }
+
+    form {
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    input[type="submit"],
+    input[type="reset"] {
+        width: 100%;
+        margin: 8px 0 0;
+    }
+
+    table {
+        width: 100%;
+        display: block;
+        overflow-x: auto;
+    }
+
+    th,
+    td {
+        padding: 12px;
+        white-space: nowrap;
+    }
+}
+
+/* =====================================
+   NOTIFICAÇÕES TECNOLÓGICAS
+   NAS LATERAIS DO FORMULÁRIO
+===================================== */
+
+/* CAMADA DAS NOTIFICAÇÕES */
+
+#mensagens-fundo {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+/* FORMULÁRIO NA FRENTE */
+
+form {
+    position: relative;
+    z-index: 10;
+}
+
+/* TÍTULOS E RODAPÉ */
+
+body > h1,
+body > h2,
+body > footer,
+body > table {
+    position: relative;
+    z-index: 10;
+}
+
+/* APARÊNCIA DAS MENSAGENS */
+
+/* NOTIFICAÇÕES ESTILO WHATSAPP */
+
+.mensagem-ti {
+    position: absolute;
+
+    width: 190px;
+    max-width: 190px;
+
+    padding: 12px 14px 22px;
+
+    background: #d9fdd3;
+
+    color: #111b21;
+
+    border: none;
+
+    border-radius: 14px 14px 4px 14px;
+
+    font-family: 'Segoe UI', Arial, sans-serif;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.25);
+
+    box-sizing: border-box;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    animation: mensagemChegando 7s ease-in-out forwards;
+}
+
+/* HORÁRIO E CONFIRMAÇÃO DE LEITURA */
+
+.mensagem-ti::after {
+    content: "14:30 ✓✓";
+
+    position: absolute;
+
+    right: 10px;
+    bottom: 5px;
+
+    font-size: 10px;
+
+    color: #667781;
+}
+
+/* ANIMAÇÃO DAS MENSAGENS */
+
+@keyframes mensagemChegando {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 30px) scale(0.9);
+    }
+
+    15% {
+        opacity: 0.9;
+        transform: translate(-50%, 0) scale(1);
+    }
+
+    75% {
+        opacity: 0.9;
+        transform: translate(-50%, -10px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -40px) scale(0.95);
+    }
+}
+
+/* ESCONDER EM TELAS PEQUENAS */
+
+@media (max-width: 1100px) {
+
+    .mensagem-ti {
+        display: none;
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mensagem-ti {
+        animation: none;
+        display: none;
+    }
+
+}
+
+/* =====================================
+   ÁREAS EXCLUSIVAS DAS NOTIFICAÇÕES
+===================================== */
+
+#mensagens-fundo {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* ÁREAS LATERAIS */
+
+.lateral-mensagens {
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+/* MENSAGENS DENTRO DAS LATERAIS */
+
+.lateral-mensagens .mensagem-ti {
+    position: absolute !important;
+
+    left: 50% !important;
+    right: auto !important;
+
+    transform: translateX(-50%);
+
+    width: min(190px, 90%) !important;
+    max-width: 190px !important;
+
+    box-sizing: border-box;
+}
+
+/* FORMULÁRIO ACIMA DAS MENSAGENS */
+
+form {
+    position: relative;
+    z-index: 10;
+}
+
+/* ESCONDER EM TELAS PEQUENAS */
+
+@media (max-width: 1100px) {
+    .lateral-mensagens {
+        display: none;
+    }
 }

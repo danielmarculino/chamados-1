@@ -125,26 +125,49 @@ if (fundo && formulario) {
 // CAPTURAR DADOS DO FORMULÁRIO
 // =====================================
 
-formulario.addEventListener("submit", function(event) {
+// =====================================
+// CAPTURAR E ENVIAR DADOS PARA O SUPABASE
+// =====================================
 
+const URL_FUNCAO = "https://bjwzyxhuqhgvkxerlplm.supabase.co/functions/v1/abrir-chamado";
+
+formulario.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const dados = new FormData(formulario);
 
-    const nome = dados.get("nome");
-    const telefone = dados.get("telefone");
-    const email = dados.get("email");
-    const setor = dados.get("setor");
-    const categoria = dados.get("categoria");
-    const prioridade = dados.get("prioridade");
-    const descricao = dados.get("descricao");
+    const payload = {
+        nome: dados.get("nome"),
+        telefone: dados.get("telefone"),
+        email: dados.get("email"),
+        setor: dados.get("setor"),
+        categoria: dados.get("categoria"),
+        prioridade: dados.get("prioridade"),
+        descricao: dados.get("descricao")
+    };
 
-    console.log("Nome:", nome);
-    console.log("Telefone:", telefone);
-    console.log("E-mail:", email);
-    console.log("Setor:", setor);
-    console.log("Categoria:", categoria);
-    console.log("Prioridade:", prioridade);
-    console.log("Descrição:", descricao);
+    try {
+        const resposta = await fetch(URL_FUNCAO, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
 
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            alert("Erro ao abrir chamado: " + (resultado.erro || "Tente novamente."));
+            console.error("Erro:", resultado);
+            return;
+        }
+
+        alert(resultado.mensagem || "Chamado aberto com sucesso!");
+        formulario.reset();
+
+    } catch (erro) {
+        alert("Não foi possível conectar ao servidor.");
+        console.error("Erro de conexão:", erro);
+    }
 });

@@ -120,3 +120,31 @@ if (fundo && formulario) {
         setInterval(criarMensagem, 2500);
     }
 }
+
+// =====================================
+// CAPTURAR DADOS DO FORMULÁRIO
+// =====================================
+
+formulario.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const dados = new FormData(formulario);
+
+    const nome = dados.get("nome");
+    const telefone = dados.get("telefone");
+    const email = dados.get("email");
+    const setor = dados.get("setor");
+    const categoria = dados.get("categoria");
+    const prioridade = dados.get("prioridade");
+    const descricao = dados.get("descricao");
+
+    console.log("Nome:", nome);
+    console.log("Telefone:", telefone);
+    console.log("E-mail:", email);
+    console.log("Setor:", setor);
+    console.log("Categoria:", categoria);
+    console.log("Prioridade:", prioridade);
+    console.log("Descrição:", descricao);
+
+});

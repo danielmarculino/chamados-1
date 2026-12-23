@@ -146,11 +146,15 @@ formulario.addEventListener("submit", async function(event) {
         descricao: dados.get("descricao")
     };
 
+    const SUPABASE_ANON_KEY = "sb_publishable_mz_4vCYKG-4PpWqdPI3Jww_Rnh5jg89";
+
     try {
         const resposta = await fetch(URL_FUNCAO, {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
             },
             body: JSON.stringify(payload)
         });
